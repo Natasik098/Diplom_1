@@ -1,5 +1,6 @@
-from burger import Burger
-from ingredient import Ingredient
+import pytest
+from praktikum.burger import Burger
+from praktikum.ingredient import Ingredient
 from unittest.mock import Mock
 
 def test_init():
@@ -53,21 +54,28 @@ def test_move_ingredient():
         ingredient1
     ]
 
-def test_get_price():
+@pytest.mark.parametrize(
+        "bun_price, ingredient_prices, expected_price" ,
+        [
+            (100, [50, 30], 280),
+            (200, [25], 425),
+            (150, [], 300),
+            (250, [100, 50, 25], 675),
+        ]
+)
+def test_get_price(bun_price, ingredient_prices, expected_price):
     burger = Burger()
 
     bun = Mock()
-    bun.get_price.return_value = 100
+    bun.get_price.return_value = bun_price
     burger.set_buns(bun)
-    ingredient1 = Mock()
-    ingredient1.get_price.return_value = 50
 
-    ingredient2 = Mock()
-    ingredient2.get_price.return_value = 30
-    burger.add_ingredient(ingredient1)
-    burger.add_ingredient(ingredient2)
+    for price in ingredient_prices:
+        ingredient = Mock()
+        ingredient.get_price.return_value = price
+        burger.add_ingredient(ingredient)
 
-    assert burger.get_price() ==280
+    assert burger.get_price() == expected_price
 
 def test_get_receipt():
     burger = Burger()
