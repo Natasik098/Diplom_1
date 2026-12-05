@@ -2,48 +2,50 @@ import pytest
 
 from praktikum.ingredient import Ingredient
 
-def test_ingredient_init():
-    ingredient = Ingredient("SAUCE", "Hot sauce", 100)
+class TestIngredient:
 
-    assert ingredient.type == "SAUCE"
-    assert ingredient.name == "Hot sauce"
-    assert ingredient.price == 100
+    def test_ingredient_init(self):
+        ingredient = Ingredient("SAUCE", "Hot sauce", 100)
 
-@pytest.mark.parametrize(
-    "ingredient_type, name, price",
-    [
-        ("SAUCE", "Hot sauce", 100),
-        ("FILLING", "Cutlet", 150),
-        ("SAUCE", "BBQ sauce", 50),
-    ]
-)
-def test_get_type(ingredient_type, name, price):
-    ingredient = Ingredient(ingredient_type, name, price)
+        assert ingredient.type == "SAUCE"
+        assert ingredient.name == "Hot sauce"
+        assert ingredient.price == 100
 
-    assert ingredient.get_type() == ingredient_type
+    @pytest.mark.parametrize(
+        "ingredient_type, name, price",
+        [
+            ("SAUCE", "Hot sauce", 100),
+            ("FILLING", "Cutlet", 150),
+            ("SAUCE", "BBQ sauce", 50),
+        ]
+    )
+    def test_get_type(self, ingredient_type, name, price):
+        ingredient = Ingredient(ingredient_type, name, price)
 
-@pytest.mark.parametrize(
-    "ingredient_type, name, price",
-    [
-        ("SAUCE", "Hot sauce", 100),
-        ("FILLING", "Cutlet", 150),
-        ("FILLING", "Cheese", 80),
-    ]
-)
-def test_get_name(ingredient_type, name, price):
-    ingredient = Ingredient(ingredient_type, name, price)
+        assert ingredient.get_type() == ingredient_type
 
-    assert ingredient.get_name() == name
+    @pytest.mark.parametrize(
+        "ingredient_type, name, price",
+        [
+            ("SAUCE", "Hot sauce", 100),
+            ("FILLING", "Cutlet", 150),
+            ("FILLING", "Cheese", 80),
+        ]
+    )
+    def test_get_name(self, ingredient_type, name, price):
+        ingredient = Ingredient(ingredient_type, name, price)
 
-@pytest.mark.parametrize(
-    "ingredient_type, name, price",
-    [
-        ("SAUCE", "Hot sauce", 100),
-        ("FILLING", "Cutlet", 150),
-        ("SAUCE", "BBQ sauce", 50),
-    ]
-)
-def test_get_price(ingredient_type, name, price):
-    ingredient = Ingredient(ingredient_type, name, price)
+        assert ingredient.get_name() == name
 
-    assert ingredient.get_price() == price
+    @pytest.mark.parametrize(
+        "ingredient_type, name, price",
+        [
+            ("SAUCE", "Hot sauce", 100),
+            ("FILLING", "Cutlet", 150),
+            ("SAUCE", "BBQ sauce", 50),
+        ]
+    )
+    def test_get_price(self, ingredient_type, name, price):
+        ingredient = Ingredient(ingredient_type, name, price)
+
+        assert ingredient.get_price() == price
